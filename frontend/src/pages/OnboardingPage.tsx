@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { updateDefaultProfile, ApiError } from '../services/api';
 import { GithubIcon } from '../components/GithubIcon';
-import { Terminal, ArrowRight, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { BrandLogo } from '../components/BrandLogo';
 
 export const OnboardingPage: React.FC = () => {
   const { user, refreshUser } = useAuth();
@@ -47,9 +48,7 @@ export const OnboardingPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-navy-950 flex flex-col justify-center py-12 sm:px-6 lg:px-8 text-slate-100 selection:bg-violet-500/30">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center space-y-4">
-        <div className="inline-flex h-12 w-12 rounded-2xl bg-navy-950 border border-slate-700/80 items-center justify-center text-violet-400 shadow-subtle mx-auto">
-          <Terminal className="w-6 h-6 text-white" />
-        </div>
+        <BrandLogo size="xl" className="mx-auto" />
         <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
           Welcome to DevProfile AI{user?.full_name ? `, ${user.full_name}` : ''}!
         </h2>

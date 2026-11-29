@@ -1,7 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
-  Terminal,
   Sparkles,
   Settings,
   LogOut,
@@ -12,6 +11,7 @@ import {
   Briefcase,
   Compass,
 } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 import { GithubIcon } from './GithubIcon';
 import { checkBackendHealth } from '../services/api';
 import { useAuth } from '../context/AuthContext';
@@ -116,9 +116,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onLoadDemo, isLoading = false })
         {/* Brand Logo & Name */}
         <div className="flex items-center gap-6">
           <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group">
-            <div className="h-9 w-9 sm:h-9.5 sm:w-9.5 rounded-xl border flex items-center justify-center transition-all shrink-0 shadow-subtle bg-[#101723]/60 backdrop-blur-md border-[rgba(148,163,184,0.18)] group-hover:border-violet-500">
-              <Terminal className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-slate-200 group-hover:text-violet-300 transition-colors" />
-            </div>
+            <BrandLogo size="md" className="group-hover:scale-105" />
             <div>
               <div className="flex items-center gap-1.5">
                 <span className="font-bold text-base sm:text-lg tracking-tight text-white group-hover:text-slate-100 transition-colors">

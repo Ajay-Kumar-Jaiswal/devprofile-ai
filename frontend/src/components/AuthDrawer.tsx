@@ -3,8 +3,8 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { getGitHubOAuthUrl, ApiError } from '../services/api';
 import { GithubIcon } from './GithubIcon';
+import { BrandLogo } from './BrandLogo';
 import {
-  Terminal,
   X,
   Mail,
   Lock,
@@ -200,9 +200,7 @@ export const AuthDrawer: React.FC = () => {
         <div className="p-6 sm:p-7 space-y-5">
           {/* 1. DevProfile.AI Brand Mark */}
           <div className="flex items-center justify-center gap-2.5">
-            <div className="h-9 w-9 rounded-xl bg-navy-950 border border-[rgba(148,163,184,0.18)] flex items-center justify-center text-violet-400 shadow-subtle">
-              <Terminal className="w-4.5 h-4.5 text-white" />
-            </div>
+            <BrandLogo size="md" />
             <span className="font-extrabold text-white text-lg tracking-tight">
               DevProfile<span className="text-violet-400">.AI</span>
             </span>

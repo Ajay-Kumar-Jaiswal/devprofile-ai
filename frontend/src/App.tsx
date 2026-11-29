@@ -143,7 +143,7 @@ const AppLayout: React.FC = () => {
         </Routes>
       </main>
 
-      <footer className="border-t border-[#232736]/70 bg-[#0B0D12]/80 backdrop-blur-md py-3.5 px-4 text-center text-xs text-slate-400 relative z-10">
+      <footer className="border-t border-white/[0.06] bg-transparent py-4 px-4 text-center text-xs text-slate-400 relative z-10 shrink-0">
         <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4">
           <span className="font-semibold text-white">DevProfile AI</span>
           <span>&bull;</span>

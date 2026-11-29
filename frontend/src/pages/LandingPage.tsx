@@ -76,13 +76,11 @@ export const LandingPage: React.FC = () => {
   };
 
   return (
-    <div
-      className="relative w-full min-h-[calc(100vh-68px)] sm:min-h-[calc(100vh-80px)] flex-1 bg-transparent flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 py-2 sm:py-4 box-border"
-    >
+    <div className="w-full flex-1 flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 py-6 sm:py-8 box-border my-auto">
       {/* Main Hero Content */}
-      <main className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center justify-center text-center my-auto -translate-y-6 sm:-translate-y-11 lg:-translate-y-13">
+      <section className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center justify-center text-center">
         {/* Globe Icon Container */}
-        <div className="mb-4 sm:mb-6">
+        <div className="mb-4 sm:mb-5">
           <div className="w-13 h-13 sm:w-16 sm:h-16 rounded-2xl bg-[#101723]/60 backdrop-blur-md border border-[rgba(148,163,184,0.18)] shadow-[0_0_28px_rgba(124,58,237,0.12)] flex items-center justify-center mx-auto transition-transform hover:scale-105 duration-200">
             <Globe className="w-5.5 h-5.5 sm:w-7 sm:h-7 text-[#A2A9BB] stroke-[1.5]" aria-hidden="true" />
           </div>
@@ -98,18 +96,18 @@ export const LandingPage: React.FC = () => {
         </h1>
 
         {/* Supporting Text */}
-        <p className="mt-3.5 sm:mt-5 text-xs sm:text-sm md:text-base text-[#A2A9BB] max-w-[640px] mx-auto leading-relaxed font-normal px-2 sm:px-0">
+        <p className="mt-3.5 sm:mt-4 text-xs sm:text-sm md:text-base text-[#A2A9BB] max-w-[620px] mx-auto leading-relaxed font-normal px-2 sm:px-0">
           Get an AI-powered analysis of your GitHub profile and discover your strengths, skill gaps, and matching opportunities.
         </p>
 
         {/* GitHub URL / Handle Input Container */}
-        <div className="w-full max-w-[760px] sm:max-w-[800px] mt-5 sm:mt-7 mx-auto relative max-w-full">
+        <div className="w-full max-w-[680px] sm:max-w-[720px] mt-6 sm:mt-8 mx-auto relative">
           {/* Subtle purple backlight behind the button area */}
           <div className="absolute right-4 top-1/2 -translate-y-1/2 w-44 h-16 bg-violet-600/18 blur-xl rounded-full pointer-events-none hidden sm:block" />
 
           <form
             onSubmit={handleSubmit}
-            className="relative flex flex-col sm:flex-row items-stretch sm:items-center bg-[#101723]/60 backdrop-blur-xl border border-[rgba(148,163,184,0.18)] focus-within:border-violet-500/80 focus-within:ring-2 focus-within:ring-violet-500/20 rounded-2xl p-2 sm:p-2.5 shadow-[0_4px_30px_rgba(0,0,0,0.6)] transition-all duration-200 gap-2 sm:gap-0 w-full max-w-full overflow-hidden"
+            className="relative flex flex-col sm:flex-row items-stretch sm:items-center bg-[#101723]/60 backdrop-blur-xl border border-[rgba(148,163,184,0.18)] focus-within:border-violet-500/80 focus-within:ring-2 focus-within:ring-violet-500/20 rounded-2xl p-2 sm:p-2.5 shadow-[0_4px_30px_rgba(0,0,0,0.6)] transition-all duration-200 gap-2 sm:gap-0 w-full overflow-hidden"
           >
             <div className="flex items-center flex-1 min-w-0 w-full overflow-hidden pl-1.5 sm:pl-3">
               <Link2 className="w-4 h-4 sm:w-5 sm:h-5 text-[#78839B] shrink-0 mr-2 sm:mr-3" aria-hidden="true" />
@@ -157,7 +155,7 @@ export const LandingPage: React.FC = () => {
             </div>
           )}
         </div>
-      </main>
+      </section>
     </div>
   );
 };

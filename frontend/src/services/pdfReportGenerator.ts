@@ -1,5 +1,6 @@
 import { jsPDF } from 'jspdf';
 import type { AnalysisResponse, RepositoryItem, ScoreCategory, RecommendationItem } from '../types/api';
+import { LOGO_BASE64 } from './logoBase64.ts';
 
 /**
  * Color Palette Tokens matching DevProfile AI's dark luxury developer visual identity.
@@ -130,18 +131,24 @@ function drawCompactPageHeader(
   drawSurfaceCard(doc, marginX, headerY, contentWidth, headerHeight, 2, PDF_THEME.bgHeader, PDF_THEME.borderSubtle);
 
   // Left Brand + Candidate
+  try {
+    doc.addImage(LOGO_BASE64, 'PNG', marginX + 4, headerY + 2.5, 6, 6);
+  } catch {
+    // fallback
+  }
+
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8);
   doc.setTextColor(PDF_THEME.violetLight[0], PDF_THEME.violetLight[1], PDF_THEME.violetLight[2]);
-  doc.text('DEVPROFILE AI', marginX + 4, headerY + 7);
+  doc.text('DEVPROFILE AI', marginX + 12, headerY + 7);
 
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(PDF_THEME.textMuted[0], PDF_THEME.textMuted[1], PDF_THEME.textMuted[2]);
-  doc.text('|', marginX + 31, headerY + 7);
+  doc.text('|', marginX + 39, headerY + 7);
 
   doc.setFont('helvetica', 'bold');
   doc.setTextColor(PDF_THEME.textWhite[0], PDF_THEME.textWhite[1], PDF_THEME.textWhite[2]);
-  doc.text(`@${username}`, marginX + 34, headerY + 7);
+  doc.text(`@${username}`, marginX + 42, headerY + 7);
 
   // Right Section Indicator + Date
   doc.setFont('helvetica', 'normal');
@@ -195,24 +202,23 @@ export function createAnalysisPdfDoc(data: AnalysisResponse): jsPDF {
   const headerHeight = 24;
   drawSurfaceCard(doc, marginX, cursorY, contentWidth, headerHeight, 2.5, PDF_THEME.bgHeader, PDF_THEME.borderSubtle);
 
-  // DevProfile AI Logo Badge Pill
-  const pillW = 28;
-  const pillH = 5.5;
-  doc.setFillColor(PDF_THEME.bgVioletPill[0], PDF_THEME.bgVioletPill[1], PDF_THEME.bgVioletPill[2]);
-  doc.setDrawColor(PDF_THEME.borderViolet[0], PDF_THEME.borderViolet[1], PDF_THEME.borderViolet[2]);
-  doc.setLineWidth(0.3);
-  doc.roundedRect(marginX + 5, cursorY + 4, pillW, pillH, 1.2, 1.2, 'FD');
+  // DevProfile AI Logo Badge Pill with icon
+  try {
+    doc.addImage(LOGO_BASE64, 'PNG', marginX + 5, cursorY + 3.8, 6.2, 6.2);
+  } catch {
+    // fallback
+  }
 
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(7);
+  doc.setFontSize(8);
   doc.setTextColor(PDF_THEME.violetLight[0], PDF_THEME.violetLight[1], PDF_THEME.violetLight[2]);
-  doc.text('DEVPROFILE AI', marginX + 5 + pillW / 2, cursorY + 7.8, { align: 'center' });
+  doc.text('DEVPROFILE AI', marginX + 13, cursorY + 8);
 
   // Subtitle
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(7.5);
   doc.setTextColor(PDF_THEME.textMuted[0], PDF_THEME.textMuted[1], PDF_THEME.textMuted[2]);
-  doc.text('Developer Portfolio & Technical Recruitment Audit', marginX + 37, cursorY + 7.8);
+  doc.text('Developer Portfolio & Technical Recruitment Audit', marginX + 43, cursorY + 8);
 
   // Candidate Name & Handle
   doc.setFont('helvetica', 'bold');

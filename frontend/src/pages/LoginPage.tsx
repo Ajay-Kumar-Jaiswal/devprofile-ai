@@ -3,8 +3,8 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { getGitHubOAuthUrl, ApiError } from '../services/api';
 import { GithubIcon } from '../components/GithubIcon';
+import { BrandLogo } from '../components/BrandLogo';
 import {
-  Terminal,
   Lock,
   Mail,
   Loader2,
@@ -97,9 +97,7 @@ export const LoginPage: React.FC = () => {
           {/* 1. DevProfile.AI Brand Mark */}
           <div className="flex items-center justify-center gap-2.5">
             <Link to="/" className="inline-flex items-center gap-2.5 group">
-              <div className="h-9 w-9 rounded-xl bg-navy-950 border border-[rgba(148,163,184,0.18)] group-hover:border-violet-500/50 flex items-center justify-center text-violet-400 transition-colors shadow-subtle">
-                <Terminal className="w-4.5 h-4.5 text-white" />
-              </div>
+              <BrandLogo size="md" className="group-hover:scale-105" />
               <span className="font-extrabold text-white text-lg tracking-tight">
                 DevProfile<span className="text-violet-400">.AI</span>
               </span>
